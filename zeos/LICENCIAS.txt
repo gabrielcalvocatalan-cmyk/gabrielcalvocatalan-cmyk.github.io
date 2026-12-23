@@ -1,0 +1,13 @@
+zeos.bin      Kernel ZeOS ampliado por Gabriel Calvo Catalan, compilado desde
+              github.com/gabrielcalvocatalan-cmyk/SOA-FIB-25-26. Unico cambio: el
+              ritmo de la serpiente (user.c, 54 -> 2 ticks por paso). ZeOS es el
+              sistema docente de la FIB (UPC).
+pokemon.bin   Combate por turnos de Gabriel Calvo Catalan sobre el mismo kernel, desde
+              github.com/gabrielcalvocatalan-cmyk/Pokemon-SOA-Zeos. Mismo codigo del
+              juego, compilado con Zig (Clang) en vez de GCC. Para eso solo cambia el
+              margen de pila de set_seg_regs (hardware.S, 0x10 -> 0x40) y se anaden
+              memcpy y memset. Proyecto educativo sin relacion con Nintendo, Game Freak ni The Pokemon Company.
+libv86.js     v86 0.5.494, github.com/copy/v86, licencia BSD-2-Clause.
+v86.wasm      Copyright (c) 2012, The v86 contributors. Texto completo en v86-LICENSE.txt.
+seabios.bin   SeaBIOS, seabios.org, licencia LGPLv3.
+vgabios.bin   SeaVGABIOS (SeaBIOS), licencia LGPLv3.

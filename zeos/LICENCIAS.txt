@@ -11,3 +11,5 @@ libv86.js     v86 0.5.494, github.com/copy/v86, licencia BSD-2-Clause.
 v86.wasm      Copyright (c) 2012, The v86 contributors. Texto completo en v86-LICENSE.txt.
 seabios.bin   SeaBIOS, seabios.org, licencia LGPLv3.
 vgabios.bin   SeaVGABIOS (SeaBIOS), licencia LGPLv3.
+              Codigo fuente: https://git.seabios.org/seabios.git
+              Texto de la licencia: https://www.gnu.org/licenses/lgpl-3.0.txt

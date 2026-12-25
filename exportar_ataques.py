@@ -6,6 +6,7 @@ Uso:  python3 exportar_ataques.py ruta/a/attacks.db [ataques.json]
 Solo guarda recuentos (total, fechas, rutas y horas). Nunca escribe IP,
 cabeceras ni cuerpos de las peticiones.
 """
+import ipaddress
 import json
 import sqlite3
 import sys
@@ -20,6 +21,13 @@ def ruta_limpia(ruta):
     return ruta[:48] or "/"
 
 
+def es_externa(ip):
+    try:
+        return ipaddress.ip_address(ip).is_global
+    except ValueError:
+        return False
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -30,10 +38,8 @@ def main():
 
     con = sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro", uri=True)
     # Tus propias pruebas en local no cuentan como ataques
-    filas = con.execute(
-        "SELECT timestamp, path FROM attacks WHERE ip NOT LIKE '127.%' "
-        "AND ip NOT LIKE '192.168.%' AND ip NOT LIKE '10.%' AND ip != '::1' "
-        "ORDER BY timestamp").fetchall()
+    filas = [(ts, ruta) for ts, ruta, ip in con.execute(
+        "SELECT timestamp, path, ip FROM attacks ORDER BY timestamp") if es_externa(ip)]
     con.close()
     if not filas:
         sys.exit("No hay peticiones externas en la base de datos.")
